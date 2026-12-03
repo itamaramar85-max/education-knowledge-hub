@@ -27,6 +27,10 @@ window.educationContent = {
     "6": {
       "name": "כלים מתקדמים",
       "color": "#fb923c"
+    },
+    "7": {
+      "name": "עיצוב ותמונות",
+      "color": "#5eead4"
     }
   },
   "lessons": [
@@ -129,6 +133,11 @@ window.educationContent = {
       "id": "t20",
       "category": "6",
       "markup": "<summary><div class=\"topic-head\"><span class=\"sym\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2l9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6z M8 12l3 3 5-6\"/></svg></span><span class=\"num\">20</span></div><span class=\"category\">כלים מתקדמים</span><h2>כללי פרטיות ואבטחת מידע</h2><p>משתמשים בבינה מלאכותית בלי לחשוף מידע אישי או לקבל החלטות אוטומטיות על אנשים.</p><div class=\"openline\"><span>פתיחת ההדרכה</span><span class=\"chev\">⌄</span></div></summary><div class=\"lesson\"><div class=\"tool\"><span>כלי מומלץ: <b>מרכז העזרה של גוגל</b></span><a href=\"https://support.google.com/gemini/\" target=\"_blank\" rel=\"noopener noreferrer\">פתיחת הכלי ↗</a></div><h3>01 / שלבי עבודה</h3><ol class=\"steps\"><li>בדקו מראש אילו כלים וחשבונות מאושרים לפי המוסד וההנחיות החלות.</li><li>העדיפו דוגמאות מדומות או נתונים מצרפיים מאושרים; אל תעלו מידע אישי, מזהה או רגיש.</li><li>בדקו הרשאות שיתוף, מסמכים נלווים, מטא-נתונים ותוצאות לפני הפצה.</li><li>השאירו החלטות מקצועיות בידי אדם; במקרה של חשיפה, פעלו לפי נוהל הדיווח המוסדי.</li></ol><h3>02 / דוגמה מהשטח</h3><div class=\"example\">תרגול על טבלת נתונים מומצאת במקום קובץ תלמידים אמיתי.</div><h3>03 / הנחיה מוכנה להעתקה</h3><div class=\"prompt\" id=\"p20\">צור רשימת בדיקה כללית לשימוש אחראי ב-AI במשימה [תיאור כללי ללא מידע אישי]. כלול סוגי מידע שיש להימנע מהעלאתם, בדיקת הרשאות, אימות תוצרים ובקרה אנושית. אל תציג את תשובתך כאישור משפטי או ארגוני.</div><button type=\"button\" class=\"copy\" data-copy=\"p20\">העתקת ההנחיה</button><h3>04 / בדיקת איכות</h3><ul class=\"checks\"><li>הכלי והשימוש אושרו</li><li>אין מידע מזהה גם בעקיפין</li><li>התוצר נבדק לפני הפצה</li></ul><p class=\"note\">השתמשו במידע מדומה או מאושר בלבד. האחריות לבדיקת התוצר נשארת בידי המנהל.</p><button type=\"button\" class=\"close\" data-close=\"t20\">סגירת ההדרכה ↑</button></div>"
+    },
+    {
+      "id": "t21",
+      "category": "7",
+      "markup": "<summary><div class=\"topic-head\"><span class=\"sym\" aria-hidden=\"true\">✦</span><span class=\"num\">21</span></div>\n<span class=\"category\">עיצוב ותמונות</span><h2>יצירת תמונות לפרסום מוסדי</h2><p>מכינים רקע למודעה, תמונה למצגת או איור לעלון בית הספר.</p>\n<div class=\"openline\"><span>פתיחת ההדרכה</span><span class=\"chev\" aria-hidden=\"true\">⌄</span></div></summary>\n<div class=\"lesson\"><div class=\"tool\"><span>כלי מומלץ <b>ג׳מיני</b></span><a href=\"https://gemini.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">פתיחת ג׳מיני</a></div>\n<h3>שלבי עבודה</h3><ol class=\"steps\"><li>בחרו מטרה ופורמט. למשל תמונה רוחבית למצגת או תמונה אנכית למודעה.</li><li>בג׳מיני בחרו ביצירת תמונה או כתבו במפורש ״צור תמונה״. ציינו סגנון, צבעים, קומפוזיציה ומקום לכותרת.</li><li>בקשו גרסה נוספת עם שינוי נקודתי. למשל יותר שטח פנוי לכותרת או רקע בהיר יותר.</li><li>הורידו את התמונה, שלבו אותה במודעה או במצגת והוסיפו את העברית כטקסט חי ונגיש.</li></ol>\n<h3>דוגמה</h3><div class=\"example\">רקע ליום היכרות במוסד חינוכי, עם ספר פתוח, מחברות ומקום לכותרת בצד ימין.</div>\n<h3>פרומפט להעתקה</h3><div class=\"prompt\" id=\"p21\">צור תמונת רקע ל[יום פתוח / עלון / מצגת צוות] של מוסד חינוכי. קהל היעד [קהל]. הפורמט [רוחבי 16:9 / אנכי 4:5]. השתמש בצבעי [צבעים], בסגנון [צילום נקי / איור פשוט], עם [פריטים]. השאר מקום שקט לכותרת בצד ימין. בלי טקסט, בלי לוגואים ובלי דמויות מזוהות. הצע שתי גרסאות שונות.</div>\n<button type=\"button\" class=\"copy\" data-copy=\"p21\">העתקת ההנחיה</button>\n<h3>בדיקה לפני שימוש</h3><ul class=\"checks\"><li>בדקו שהתמונה מתאימה לקהל, לערכי המוסד ולפורמט.</li><li>השתמשו בתוכן שאושר לפרסום. הימנעו מהעלאת תמונות מזוהות של תלמידים.</li><li>בדקו את העובדות והכתיב בכותרת, והוסיפו תיאור חלופי לתמונה בערוץ הפרסום.</li></ul>\n<p><a href=\"https://support.google.com/gemini/answer/14286560?hl=iw\" target=\"_blank\" rel=\"noopener noreferrer\">הנחיות רשמיות של ג׳מיני</a></p>\n<button type=\"button\" class=\"close\" data-close=\"t21\">סגירת ההדרכה</button></div>"
     }
   ]
 };

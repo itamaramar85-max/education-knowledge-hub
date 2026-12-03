@@ -71,3 +71,8 @@
 .contact-actions .contact-primary { background: #a6efdb; color: #102b2a; }
 .contact-actions .contact-secondary { color: #ecfbff; }
 @media (max-width: 440px) { .contact-actions a { flex: 1 1 100%; } }
+
+/* Prominent training invitation */
+.contact-panel { border: 2px solid #6ccfbb; box-shadow: 0 10px 30px #0003; }
+.contact-actions .contact-primary { flex: 1 1 240px; min-height: 54px; font-size: 1.12rem; text-decoration: none; }
+.contact-actions .contact-secondary { flex: 1 1 210px; text-decoration: none; }

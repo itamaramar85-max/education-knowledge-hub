@@ -1,0 +1,33 @@
+.brand-home {
+  background:
+    radial-gradient(ellipse at 19% 4%, #164736 0%, transparent 48%),
+    radial-gradient(ellipse at 89% 4%, #193e65 0%, transparent 49%),
+    #091427;
+}
+.brand-home main { max-width: 730px; padding-block: clamp(22px, 5vw, 46px); }
+.brand-home header { color: #d9e9fb; }
+.brand-word { unicode-bidi: isolate; white-space: nowrap; font-weight: 800; }
+.brand-home h1 { margin-block: clamp(24px, 5vw, 48px) 8px; font-size: clamp(48px, 10vw, 88px); line-height: 1; }
+.brand-home h1 .brand-word { color: #f6fbff; }
+.brand-home h1 .brand-word span { color: #91e5ff; }
+.brand-home .intro { font-size: 1.05rem; margin-block: 0 27px; color: #d1e2f5; }
+.brand-home .grid { max-width: 490px; }
+.brand-home .tile {
+  border-radius: clamp(14px, 3vw, 24px);
+  background: radial-gradient(ellipse at 100% 0%, #254a74 0%, #152c4a 72%);
+  box-shadow: 0 16px 28px #020c2045;
+}
+.brand-home .tile:nth-child(2) {
+  background: radial-gradient(ellipse at 100% 0%, #235f44 0%, #103a2c 76%);
+}
+.brand-home #install, .brand-home #share { max-width: 490px; }
+.brand-home .email-guide { margin-block-start: 10px; }
+.brand-managers {
+  background: radial-gradient(ellipse at 90% 0%, #17365c 0%, #0b1830 55%, #091427 100%);
+}
+.brand-teachers {
+  background: radial-gradient(ellipse at 90% 0%, #18503a 0%, #102d24 55%, #0a2119 100%);
+}
+.brand-space .hero { border-radius: clamp(18px, 3vw, 26px); }
+.brand-space .appnav a:first-child { font-size: 1rem; color: #f1f8ff; }
+.brand-space .appnav a[aria-current] { font-weight: bold; }

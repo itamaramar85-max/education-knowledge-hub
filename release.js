@@ -1,1 +1,1 @@
-self.educationRelease = { version: '1.6', updated: '03.12.2026' };
+self.educationRelease = { version: '1.7', updated: '03.12.2026' };

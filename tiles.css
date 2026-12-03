@@ -5,7 +5,20 @@
   height: auto;
   min-height: 0;
 }
-.topic:not([open]) .num { display: none; }
+.topic .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.75rem;
+  padding-inline: .3rem;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  background: #101e30;
+  font-size: .85rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
 .topic:not([open]) .openline { margin-top: auto; }
 @media (max-width: 540px) {
   .topic:not([open]) summary > p { display: none; }

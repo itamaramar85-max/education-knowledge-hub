@@ -3,7 +3,7 @@ importScripts('./release.js');
 const cacheName = 'education-hub-' + self.educationRelease.version;
 const assets = [
   './', './index.html', './managers.html', './teachers.html', './Multiplication_Game.html',
-  './release.js', './contact.js', './app.js', './catalog.js', './lessons.js', './tiles.css', './brand.css', './logo.png',
+  './release.js', './contact.js', './app.js', './catalog.js', './lessons.js', './tiles.css', './brand.css', './logo.png', './quiz-builder.html', './quiz-builder.js', './quiz.css',
   './organizational-email.html', './accessibility.html', './accessibility.css',
   './content/managers.js', './content/teachers.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './managers.webmanifest', './teachers.webmanifest',

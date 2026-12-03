@@ -33,7 +33,7 @@
   const share = document.getElementById('share');
   if (share) {
     const url = new URL(share.dataset.sharePath || './', location.href).href;
-    share.href = 'https://wa.me/?text=' + encodeURIComponent((share.dataset.shareTitle || 'AIתמר – מרכז הידע הדיגיטלי') + '\n' + url);
+    share.href = 'https://wa.me/?text=' + encodeURIComponent((share.dataset.shareTitle || 'לומדים בינה – מרכז הידע הדיגיטלי') + '\n' + url);
   }
 
   const contact = window.educationContact;

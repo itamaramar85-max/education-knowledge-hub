@@ -6,7 +6,8 @@ const assets = [
   './release.js', './contact.js', './app.js', './catalog.js', './lessons.js', './tiles.css',
   './organizational-email.html', './accessibility.html', './accessibility.css',
   './content/managers.js', './content/teachers.js', './manifest.webmanifest',
-  './icon-192.png', './icon-512.png'
+  './icon-192.png', './icon-512.png', './managers.webmanifest', './teachers.webmanifest',
+  './managers-192.png', './managers-512.png', './teachers-192.png', './teachers-512.png'
 ].map((path) => new URL(path, self.registration.scope).href);
 
 self.addEventListener('install', (event) => {

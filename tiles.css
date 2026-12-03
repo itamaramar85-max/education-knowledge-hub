@@ -11,3 +11,25 @@
   .topic:not([open]) summary > p { display: none; }
   .topic:not([open]) summary h2 { font-size: clamp(.825rem, 3.75vw, 1rem); }
 }
+
+.space-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-block: 1rem;
+}
+.space-actions button, .space-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.space-actions button { background: #eff6ff; color: #132849; font-weight: bold; }
+html:has(link[href$="teachers.webmanifest"]) .space-actions button { background: #d1fae5; color: #12432e; }

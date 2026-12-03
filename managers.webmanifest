@@ -1,0 +1,26 @@
+{
+  "id": "./managers.html",
+  "name": "מרכז הידע הדיגיטלי – מרחב מנהלים",
+  "short_name": "מרחב מנהלים",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./managers.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#153763",
+  "theme_color": "#153763",
+  "icons": [
+    {
+      "src": "./managers-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./managers-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

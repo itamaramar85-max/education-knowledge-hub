@@ -1,0 +1,26 @@
+{
+  "id": "./teachers.html",
+  "name": "מרכז הידע הדיגיטלי – מרחב מורים",
+  "short_name": "מרחב מורים",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./teachers.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#164431",
+  "theme_color": "#164431",
+  "icons": [
+    {
+      "src": "./teachers-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./teachers-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

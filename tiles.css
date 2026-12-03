@@ -1,0 +1,13 @@
+.topic[hidden] { display: none; }
+.topic:not([open]) { min-width: 0; min-height: 0; }
+.topic:not([open]) > summary {
+  aspect-ratio: 1;
+  height: auto;
+  min-height: 0;
+}
+.topic:not([open]) .num { display: none; }
+.topic:not([open]) .openline { margin-top: auto; }
+@media (max-width: 540px) {
+  .topic:not([open]) summary > p { display: none; }
+  .topic:not([open]) summary h2 { font-size: clamp(.825rem, 3.75vw, 1rem); }
+}

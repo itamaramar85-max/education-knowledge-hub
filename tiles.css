@@ -65,3 +65,5 @@ html:has(link[href$="teachers.webmanifest"]) .space-actions button { background:
 .topic:not([open]) > summary { aspect-ratio: auto; min-height: 100%; }
 .topic > summary > p { font-size: .95rem; line-height: 1.55; color: #f1f8ff; }
 @media (max-width: 540px) { .topic > summary > p { font-size: .84rem; } }
+
+.topic:not([open]) > summary{aspect-ratio:auto;min-height:100%}.topic > summary > p{font-size:.95rem;line-height:1.55;color:#f1f8ff}@media(max-width:540px){.topic > summary > p{font-size:.84rem}}

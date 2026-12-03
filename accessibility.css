@@ -38,3 +38,34 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+
+/* Shared focus, touch targets and layout for the knowledge hub. */
+.brand-logo {
+  display: inline-block;
+  object-fit: contain;
+  width: 3rem;
+  height: 2rem;
+  border-radius: .35rem;
+  background: #f0f8ff;
+}
+.brand-link { display: inline-flex; gap: .5rem; align-items: center; }
+:where(button, input:not([type="hidden"]), textarea, select, summary) { min-height: 44px; }
+:where(button, a, input, textarea, select, summary):focus-visible {
+  outline: 3px solid #ffdb78;
+  outline-offset: 3px;
+  scroll-margin-block: 7rem 1rem;
+}
+.appnav { position: static !important; flex-wrap: wrap; }
+.appnav a { min-height: 44px; display: inline-flex; align-items: center; }
+main { overflow-wrap: anywhere; }
+.prompt, .example { overflow-wrap: anywhere; }
+a { text-decoration-thickness: .08em; text-underline-offset: .15em; }
+button, input, textarea, select { max-width: 100%; }
+@media (max-width: 360px) {
+  .brand-home .tile { padding: .45rem; }
+  .brand-home .tile .enter { overflow-wrap: anywhere; }
+}
+@media (forced-colors: active) {
+  :where(button, a, input, textarea, select, summary):focus-visible { outline-color: Highlight; }
+}

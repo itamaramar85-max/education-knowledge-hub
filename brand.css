@@ -44,3 +44,30 @@
 @media (max-width: 540px) {
   .brand-space .appnav .brand-link { flex-basis: 100%; }
 }
+
+.contact-panel {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #6ccfbb;
+  border-radius: 1rem;
+  background: #122b3d;
+  color: #f5fcff;
+}
+.brand-home .contact-panel { max-width: 490px; }
+.contact-panel h2 { margin: 0; font-size: clamp(1.35rem, 4vw, 1.8rem); color: #f5fcff; }
+.contact-panel p { margin-block: .45rem 1rem; color: #e0eff5; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.contact-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid #a6efdb;
+  border-radius: .65rem;
+  padding: .65rem .9rem;
+  text-align: center;
+  font-weight: bold;
+}
+.contact-actions .contact-primary { background: #a6efdb; color: #102b2a; }
+.contact-actions .contact-secondary { color: #ecfbff; }
+@media (max-width: 440px) { .contact-actions a { flex: 1 1 100%; } }

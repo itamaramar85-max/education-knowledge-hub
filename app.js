@@ -38,7 +38,7 @@
 
   const contact = window.educationContact;
   for (const link of document.querySelectorAll('[data-contact]')) {
-    const target = link.dataset.contact === 'booking' ? contact.bookingUrl || contact.formUrl : contact.formUrl;
+    const target = contact[link.dataset.contact + 'Url'] || contact.formUrl;
     if (target) {
       link.href = target;
       link.hidden = false;

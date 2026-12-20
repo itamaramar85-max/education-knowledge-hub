@@ -295,6 +295,9 @@ nav button{color:#5f5138}nav button.on{color:#2e2104;background:linear-gradient(
   <label>כמה דחוף?</label>
   <select id="oUrgent"><option>רגיל</option><option>דחוף - אני בחוץ עכשיו</option><option>אפשר לתאם מראש</option></select>
   <label>פרטים נוספים</label><textarea id="oNote" rows="3" placeholder="למשל: דלת פלדלת, קומה 3, יש מפתח בפנים"></textarea>
+  <label>📷 תמונת הנזק (לא חובה)</label><input id="oPhoto" type="file" accept="image/*" capture="environment" onchange="previewPhoto(this)">
+  <img id="oPhotoPreview" alt="תמונת הנזק" style="display:none;width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin:8px 0">
+  <p class="note">אם צילמת, התמונה תישלח יחד עם הקריאה. בחר בוואטסאפ את יוסי המנעולן.</p>
   <button class="btn wa-big" onclick="sendCustomer()">💬 שלח קריאה ליוסי בוואטסאפ</button>
   <a class="btn gold" href="tel:0547630405">📞 או חייג עכשיו: 054-763-0405</a>
   <p class="note" style="text-align:center">יוסי המנעולן · נעול על אמינות ומקצועיות</p>
@@ -541,18 +544,28 @@ function shareNative(){const url=customerLink();
  else copyShare();}
 function encData(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
 function decData(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))));}
-function sendCustomer(){
+function previewPhoto(input){
+ const img=$('oPhotoPreview');const file=input.files&&input.files[0];
+ if(!file){img.style.display='none';img.removeAttribute('src');return;}
+ img.src=URL.createObjectURL(file);img.style.display='block';}
+async function sendCustomer(){
  const name=$('oName').value.trim(),phone=$('oPhone').value.trim();
  if(!name)return toast('חסר שם');
  if(phone.replace(/\D/g,'').length<9)return toast('חסר טלפון תקין');
  const data={id:Date.now(),name,phone,addr:$('oAddr').value.trim(),work:$('oWork').value,
   urgent:$('oUrgent').value,note:$('oNote').value.trim()};
  const importLink=APP_LINK+'#import='+encData(data);
+ const photo=$('oPhoto').files&&$('oPhoto').files[0];
  const text='שלום יוסי 🔑\nפתחתי קריאת שירות מהקישור:\n\nשם: '+name+'\nטלפון: '+phone+
   (data.addr?'\nכתובת: '+data.addr:'')+'\nמה צריך: '+data.work+'\nדחיפות: '+data.urgent+
   (data.note?'\nפרטים: '+data.note:'')+
+  (photo?'\n📷 מצורפת תמונת הנזק':'')+
   '\n\nיוסי, לחץ כאן והקריאה תיפתח אצלך בכלי:\n'+importLink;
- location.href=wa('0547630405',text);}
+ if(photo&&navigator.canShare&&navigator.canShare({files:[photo]})){
+  try{await navigator.share({title:'קריאת שירות - יוסי המנעולן',text,files:[photo]});return;}
+  catch(e){if(e&&e.name==='AbortError')return;}
+ }
+ location.href=wa('0547630405',text+(photo?'\n\n📷 צילמתי תמונת נזק, אצרף אותה כאן בהודעה הבאה.':''));}
 function handleImport(){
  const q=new URLSearchParams(location.search);
  const h=new URLSearchParams(location.hash.replace(/^#/,''));

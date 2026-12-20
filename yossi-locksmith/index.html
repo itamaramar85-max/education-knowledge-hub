@@ -39,7 +39,7 @@ section{display:none;animation:fade .25s ease}section.on{display:block}
 .tile:active{transform:scale(.97)}
 .tile i{display:grid;place-items:center;font-style:normal;font-size:32px;width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:#f3ead2}
 .tile small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:3px}
-.t-cust i{background:#e3eefb}.t-warr i{background:var(--okbg)}.t-cat i{background:#efe7fb}.t-rec i{background:#fdeeda}.t-debt i{background:var(--badbg)}.t-back i{background:#dcf3f0}
+.t-cust i{background:#e3eefb}.t-inv i{background:#fff0d6}.alert{background:#fde7e5;border:1.5px solid #f2b8b4;border-radius:20px;padding:16px;margin-bottom:16px}.alert b{color:#b02a26;font-size:19px}.alert .row a{background:#1faa55;color:#fff;border-color:#1faa55}.qty{font-size:26px;font-weight:900}.low{border-color:#f2b8b4!important;background:#fff6f5!important}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:9px 16px;font-weight:700;cursor:pointer}.badge{background:var(--bad);color:#fff;border-radius:20px;font-size:13px;padding:1px 10px;vertical-align:2px}.t-warr i{background:var(--okbg)}.t-cat i{background:#efe7fb}.t-rec i{background:#fdeeda}.t-debt i{background:var(--badbg)}.t-back i{background:#dcf3f0}
 .sec-title{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;margin:24px 2px 10px}
 .sec-title .count{background:var(--navy);color:#fff;border-radius:20px;font-size:13px;padding:2px 11px}
 h2{margin:4px 2px 14px;font-size:26px}
@@ -85,9 +85,11 @@ img.receipt{width:100%;border-radius:14px;margin-top:12px}
     <div class="stat s3"><b id="stDebt">0</b><small>חובות ₪</small></div>
     <div class="stat s4"><b id="stWarr">0</b><small>אחריות בתוקף</small></div>
   </div>
+  <div id="lowAlert"></div>
   <div class="grid">
     <button class="tile t-cust" onclick="show('customers')"><i>👥</i>לקוחות<small>מאגר והיסטוריה</small></button>
     <button class="tile t-warr" onclick="show('warranty')"><i>🛡️</i>אחריות<small>שליחה ללקוח</small></button>
+    <button class="tile t-inv" onclick="show('inventory')"><i>🗄️</i>מלאי <span class="badge" id="invBadge" style="display:none"></span><small>מה יש ומאיפה מזמינים</small></button>
     <button class="tile t-cat" onclick="show('catalog')"><i>📦</i>קטלוג<small>מוצרים לשליחה</small></button>
     <button class="tile t-rec" onclick="show('receipts')"><i>🧾</i>קבלות<small>צילום וחיפוש</small></button>
     <button class="tile t-debt" onclick="show('debts')"><i>💰</i>חובות<small>מי עוד לא שילם</small></button>
@@ -138,6 +140,24 @@ img.receipt{width:100%;border-radius:14px;margin-top:12px}
   <div id="catList"></div>
 </section>
 
+<section id="inventory">
+  <h2>🗄️ מלאי</h2>
+  <p class="note">רושמים מה יש, כמה נשאר ומאיפה מזמינים. כשנגמר או עומד להיגמר, תופיע התראה במסך הבית וכאן, עם כפתור הזמנה בוואטסאפ לספק.</p>
+  <div id="invAlert"></div>
+  <button class="btn ghost" onclick="enableAlerts()">🔔 הפעל התראות בטלפון</button>
+  <div class="chips" id="invChips"></div>
+  <label>שם הפריט</label><input id="iName" placeholder="למשל: צילינדר 35/35">
+  <label>כמה יש עכשיו</label><input id="iQty" type="number" inputmode="numeric" placeholder="0">
+  <label>להתריע כשנשאר</label><input id="iMin" type="number" inputmode="numeric" placeholder="למשל: 2">
+  <label>איפה זה</label><select id="iLoc"><option>ברכב</option><option>במחסן</option><option>ברכב ובמחסן</option></select>
+  <label>מאיפה מזמינים - שם הספק</label><input id="iSupplier" list="supList" placeholder="שם הספק"><datalist id="supList"></datalist>
+  <label>טלפון / וואטסאפ של הספק</label><input id="iSupPhone" type="tel" inputmode="tel" placeholder="05x-xxxxxxx">
+  <label>הערה</label><input id="iNote" placeholder="למשל: מק"ט, מידה, מחיר אחרון">
+  <button class="btn gold" onclick="addItem()">הוסף למלאי ✓</button>
+  <label>חיפוש במלאי</label><input id="iSearch" placeholder="🔍 לפי פריט או ספק" oninput="renderInventory()">
+  <div id="invList"></div>
+</section>
+
 <section id="receipts">
   <h2>🧾 קבלות והוצאות</h2>
   <p class="note">צלם קבלה ושמור. בסוף שנה מחפשים לפי שנה ומייצאים לרואה החשבון.</p>
@@ -170,6 +190,7 @@ img.receipt{width:100%;border-radius:14px;margin-top:12px}
   <button data-s="job" onclick="show('job')"><i>🔑</i>קריאות</button>
   <button data-s="customers" onclick="show('customers')"><i>👥</i>לקוחות</button>
   <button data-s="warranty" onclick="show('warranty')"><i>🛡️</i>אחריות</button>
+  <button data-s="inventory" onclick="show('inventory')"><i>🗄️</i>מלאי</button>
   <button data-s="catalog" onclick="show('catalog')"><i>📦</i>קטלוג</button>
   <button data-s="receipts" onclick="show('receipts')"><i>🧾</i>קבלות</button>
 </nav>
@@ -178,7 +199,8 @@ const KEY='yossi-locksmith-v1';
 let db;try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){db=null}
 if(!db||!Array.isArray(db.jobs))db={jobs:[],customers:[],products:[
  {id:1,name:'צילינדר',price:'',desc:''},{id:2,name:'מנעול חכם',price:'',desc:''},
- {id:3,name:'ידית לדלת',price:'',desc:''},{id:4,name:'שכפול מפתח',price:'',desc:''}],receipts:[]};
+ {id:3,name:'ידית לדלת',price:'',desc:''},{id:4,name:'שכפול מפתח',price:'',desc:''}],receipts:[],inventory:[]};
+if(!Array.isArray(db.inventory))db.inventory=[];if(!Array.isArray(db.receipts))db.receipts=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('אין מקום פנוי בטלפון. הורד גיבוי ומחק קבלות ישנות.')}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -243,8 +265,59 @@ function exportReceipts(){const rows=[['תאריך','ספק','סכום']].concat
  download('קבלות-יוסי-המנעולן.csv','\ufeff'+rows.map(r=>r.join(',')).join('\n'),'text/csv');}
 function exportBackup(){download('גיבוי-יוסי-המנעולן.json',JSON.stringify(db),'application/json');}
 function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.jobs))throw 0;db=d;save();renderAll();toast('הגיבוי שוחזר ✓');}catch(_){toast('הקובץ לא תקין');}};
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.jobs))throw 0;db=d;if(!Array.isArray(db.inventory))db.inventory=[];save();renderAll();toast('הגיבוי שוחזר ✓');}catch(_){toast('הקובץ לא תקין');}};
  r.readAsText(f);}
+const lowItems=()=>db.inventory.filter(i=>i.qty<=i.min);
+function orderText(i){const need=Math.max((i.min+1)*2-i.qty,1);
+ return 'שלום'+(i.supplier?' '+i.supplier:'')+', כאן יוסי המנעולן 🔑\nאשמח להזמין:\n• '+i.name+' - '+need+' יחידות'+(i.note?'\n('+i.note+')':'')+'\nתודה!';}
+function orderBtn(i){return i.supPhone
+ ?'<a class="wa" href="'+wa(i.supPhone,orderText(i))+'">🛒 הזמן בוואטסאפ</a>'
+ :'<a class="wa" href="https://wa.me/?text='+encodeURIComponent(orderText(i))+'">🛒 הזמן בוואטסאפ</a>';}
+function addItem(){const n=$('iName').value.trim();if(!n)return toast('חסר שם פריט');
+ const ex=db.inventory.find(x=>x.name===n);
+ const data={name:n,qty:+$('iQty').value||0,min:$('iMin').value===''?1:+$('iMin').value,
+  loc:$('iLoc').value,supplier:$('iSupplier').value.trim(),supPhone:$('iSupPhone').value.trim(),note:$('iNote').value.trim()};
+ if(ex)Object.assign(ex,data);else db.inventory.unshift({id:Date.now(),...data});
+ ['iName','iQty','iMin','iSupplier','iSupPhone','iNote'].forEach(i=>$(i).value='');
+ save();renderAll();toast('נשמר במלאי ✓');checkLow(true);}
+function changeQty(id,d){const i=db.inventory.find(x=>x.id===id);if(!i)return;
+ i.qty=Math.max(0,i.qty+d);save();renderAll();
+ if(d<0&&i.qty<=i.min)toast(i.qty===0?'⚠️ נגמר: '+i.name:'⚠️ עומד להיגמר: '+i.name+' ('+i.qty+')');
+ checkLow();}
+function delItem(id){if(confirm('למחוק מהמלאי?')){db.inventory=db.inventory.filter(x=>x.id!==id);save();renderAll();}}
+function editItem(id){const i=db.inventory.find(x=>x.id===id);if(!i)return;
+ $('iName').value=i.name;$('iQty').value=i.qty;$('iMin').value=i.min;$('iLoc').value=i.loc||'ברכב';
+ $('iSupplier').value=i.supplier||'';$('iSupPhone').value=i.supPhone||'';$('iNote').value=i.note||'';
+ window.scrollTo(0,0);toast('ערוך ולחץ הוסף למלאי');}
+function enableAlerts(){if(!('Notification' in window))return toast('הדפדפן לא תומך בהתראות');
+ Notification.requestPermission().then(p=>{toast(p==='granted'?'התראות הופעלו ✓':'לא אושרו התראות');checkLow(true);});}
+function checkLow(force){const low=lowItems();if(!low.length)return;
+ const key='yossi-low-'+today()+'-'+low.map(i=>i.id+':'+i.qty).join(',');
+ if(!force&&localStorage.getItem(key))return;
+ try{localStorage.setItem(key,'1')}catch(e){}
+ if('Notification' in window&&Notification.permission==='granted'){
+  try{new Notification('⚠️ מלאי עומד להיגמר',{body:low.map(i=>i.name+' - נשאר '+i.qty).join('\n')})}catch(e){}}}
+function lowHtml(){const low=lowItems();if(!low.length)return '';
+ return '<div class="alert"><b>⚠️ '+(low.some(i=>i.qty===0)?'נגמר / עומד להיגמר':'עומד להיגמר')+' ('+low.length+')</b>'+
+ low.map(i=>'<div class="sub" style="color:var(--ink);margin-top:8px"><b>'+esc(i.name)+'</b> - נשאר '+i.qty+(i.supplier?' · מזמינים מ'+esc(i.supplier):'')+'</div><div class="row">'+orderBtn(i)+
+ (i.supPhone?'<a href="tel:'+esc(i.supPhone)+'" style="background:#fff;color:var(--ink);border-color:var(--line)">📞 לספק</a>':'')+'</div>').join('')+'</div>';}
+function renderInventory(){
+ $('invAlert').innerHTML=lowHtml();
+ const sups=[...new Set(db.inventory.map(i=>i.supplier).filter(Boolean))];
+ $('supList').innerHTML=sups.map(x=>'<option value="'+esc(x)+'">').join('');
+ const q=($('iSearch').value||'').trim();
+ const list=db.inventory.filter(i=>!q||i.name.includes(q)||(i.supplier||'').includes(q))
+  .slice().sort((a,b)=>(a.qty<=a.min?0:1)-(b.qty<=b.min?0:1)||a.qty-b.qty);
+ $('invList').innerHTML=list.length?list.map(i=>{const low=i.qty<=i.min;
+  return '<div class="item'+(low?' low':'')+'"><b>'+esc(i.name)+'</b> '+
+  (i.qty===0?'<span class="tag debt">נגמר ⚠️</span>':low?'<span class="tag debt">עומד להיגמר ⚠️</span>':'<span class="tag paid">יש במלאי</span>')+
+  '<div class="sub"><span class="qty">'+i.qty+'</span> יחידות · '+esc(i.loc||'')+' · התראה ב-'+i.min+
+  (i.supplier?'<br>מזמינים מ: <b>'+esc(i.supplier)+'</b>'+(i.supPhone?' · '+esc(i.supPhone):''):'<br>לא רשום ספק')+
+  (i.note?'<br>'+esc(i.note):'')+'</div>'+
+  '<div class="row"><button onclick="changeQty('+i.id+',-1)">➖ השתמשתי</button><button onclick="changeQty('+i.id+',1)">➕ קיבלתי</button></div>'+
+  '<div class="row">'+orderBtn(i)+(i.supPhone?'<a href="tel:'+esc(i.supPhone)+'">📞 לספק</a>':'')+'</div>'+
+  '<div class="row"><button onclick="editItem('+i.id+')">✏️ ערוך</button><button onclick="delItem('+i.id+')">מחק</button></div></div>';}).join('')
+  :'<div class="empty">המלאי ריק עדיין.<br>הוסף פריט ראשון למעלה, או לחץ על הצעה:</div>';}
 function renderAll(){
  $('stToday').textContent=db.jobs.filter(j=>j.date===today()).length;
  $('stOpen').textContent=db.jobs.filter(j=>!j.done).length;
@@ -263,7 +336,9 @@ function renderAll(){
   (o.length?'<div class="sec-title">פתוחות <span class="count">'+o.length+'</span></div>'+o.map(jobHtml).join(''):'')+
   (d.length?'<div class="sec-title">בוצעו <span class="count">'+d.length+'</span></div>'+d.map(jobHtml).join(''):'')||
   '<div class="empty" style="margin-top:16px">🔑<br>אין קריאות עדיין. מלא למעלה ושמור.</div>';
- renderCustomers();renderWarranty();renderCatalog();renderReceipts();renderDebts();}
+ renderCustomers();renderWarranty();renderCatalog();renderReceipts();renderDebts();renderInventory();
+ const low=lowItems();$('lowAlert').innerHTML=lowHtml();
+ const b=$('invBadge');b.style.display=low.length?'inline-block':'none';b.textContent=low.length;}
 function renderCustomers(){const q=($('cSearch').value||'').trim();
  const list=db.customers.filter(c=>!q||c.name.includes(q)||c.phone.includes(q));
  $('custListDiv').innerHTML=list.length?list.map(c=>{
@@ -303,7 +378,8 @@ $('rDate').value=today();
  $('greet').textContent=h<12?'בוקר טוב יוסי ☀️':h<18?'צהריים טובים יוסי 👋':'ערב טוב יוסי 🌙';
  $('todayLine').textContent=now.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});})();
 if(new Date().getDay()===6)$('shabbat').style.display='block';
-renderAll();
+$('invChips').innerHTML=['צילינדר','מנעול','ידית','מפתח','סוללות','ברגים','דבק','שמן'].map(n=>'<button onclick="document.getElementById(\'iName\').value=\''+n+'\';document.getElementById(\'iQty\').focus()">+ '+n+'</button>').join('');
+renderAll();checkLow();
 </script>
 </body>
 </html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a43">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="יוסי המנעולן">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230f2a43%27/><text x=%2750%27 y=%2768%27 font-size=%2752%27 text-anchor=%27middle%27>🔑</text></svg>">
+<title>יוסי המנעולן - ניהול העסק</title>
+<style>
+:root{--navy:#0f2a43;--navy2:#173d5f;--gold:#d9a62e;--gold2:#f4c95d;--bg:#f6f1e7;--card:#fffdf8;--ink:#1c2733;--mut:#71808e;--line:#e8dfcf;--ok:#1e9e5a;--okbg:#e2f5e9;--bad:#d64541;--badbg:#fde7e5;--shadow:0 6px 22px rgba(15,42,67,.09)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px}
+button{font-family:inherit}
+header{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#1d4e79);color:#fff;border-radius:0 0 26px 26px;box-shadow:0 10px 28px rgba(15,42,67,.28)}
+.head{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px}
+.logo{flex:0 0 auto;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,var(--gold2),var(--gold));box-shadow:0 6px 16px rgba(0,0,0,.25)}
+header h1{margin:0;font-size:26px;line-height:1.15}header h1 span{color:var(--gold2)}
+header p{margin:3px 0 0;color:#cfe0ef;font-size:14px}
+header a.call{margin-inline-start:auto;flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:23px}
+main{max-width:760px;margin:auto;padding:18px 16px calc(118px + env(safe-area-inset-bottom))}
+section{display:none;animation:fade .25s ease}section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.greet{font-size:21px;font-weight:800;margin:2px 2px}
+.date{color:var(--mut);font-size:14px;margin:0 2px 16px}
+.hero{display:flex;align-items:center;gap:14px;width:100%;text-align:right;cursor:pointer;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2a05;border-radius:24px;padding:20px;box-shadow:0 12px 26px rgba(217,166,46,.4);margin-bottom:16px}
+.hero i{font-style:normal;font-size:38px;background:rgba(255,255,255,.45);width:64px;height:64px;border-radius:20px;display:grid;place-items:center;flex:0 0 auto}
+.hero b{font-size:23px;display:block}.hero small{font-size:15px;color:#6b520f}
+.hero .plus{margin-inline-start:auto;font-size:34px;font-weight:300}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px 12px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:25px;line-height:1.1}.stat small{color:var(--mut);font-size:13px}
+.stat.s1 b{color:#2470c9}.stat.s2 b{color:#e07b24}.stat.s3 b{color:var(--bad)}.stat.s4 b{color:var(--ok)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 10px 18px;text-align:center;font-size:19px;font-weight:800;cursor:pointer;color:var(--ink);box-shadow:var(--shadow);transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile i{display:grid;place-items:center;font-style:normal;font-size:32px;width:64px;height:64px;margin:0 auto 10px;border-radius:50%;background:#f3ead2}
+.tile small{display:block;font-weight:500;color:var(--mut);font-size:13px;margin-top:3px}
+.t-cust i{background:#e3eefb}.t-warr i{background:var(--okbg)}.t-cat i{background:#efe7fb}.t-rec i{background:#fdeeda}.t-debt i{background:var(--badbg)}.t-back i{background:#dcf3f0}
+.sec-title{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;margin:24px 2px 10px}
+.sec-title .count{background:var(--navy);color:#fff;border-radius:20px;font-size:13px;padding:2px 11px}
+h2{margin:4px 2px 14px;font-size:26px}
+label{display:block;margin:14px 2px 6px;color:var(--mut);font-size:14px;font-weight:600}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:17px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,166,46,.18)}
+.btn{display:block;width:100%;padding:16px;margin-top:18px;border:0;border-radius:16px;cursor:pointer;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;font-size:18px;font-weight:800;box-shadow:0 8px 20px rgba(15,42,67,.3)}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2a05;box-shadow:0 8px 20px rgba(217,166,46,.4)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.item b{font-size:19px}.item .sub{color:var(--mut);margin-top:6px;line-height:1.6;font-size:15px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row a,.row button{flex:1;padding:12px 4px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-align:center;text-decoration:none;font-size:15px;font-weight:700;cursor:pointer}
+.row a:active,.row button:active{transform:scale(.97)}
+.row .wa{background:#1faa55;border-color:#1faa55;color:#fff}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;background:#f3ead2;color:#8a6a14;font-size:13px;font-weight:700}
+.tag.paid{background:var(--okbg);color:#14703e}.tag.debt{background:var(--badbg);color:#b02a26}
+.empty{text-align:center;color:var(--mut);padding:36px 14px;font-size:16px;background:var(--card);border:1.5px dashed var(--line);border-radius:20px;line-height:1.7}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:12px;left:12px;z-index:20;max-width:736px;margin:auto;background:rgba(15,42,67,.96);border-radius:24px;display:flex;padding:8px 6px;box-shadow:0 14px 34px rgba(15,42,67,.4)}
+nav button{flex:1;background:none;border:0;color:#a9bfd2;padding:8px 2px;font-size:12.5px;font-weight:700;cursor:pointer;border-radius:16px}
+nav button i{display:block;font-style:normal;font-size:22px;margin-bottom:2px}
+nav button.on{color:#3a2a05;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+#shabbat{display:none;background:#fdf3d7;color:#8a6a14;text-align:center;padding:12px;font-weight:800}
+img.receipt{width:100%;border-radius:14px;margin-top:12px}
+.note{color:var(--mut);line-height:1.65;font-size:15px}
+#toast{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));right:50%;transform:translate(50%,20px);z-index:40;background:var(--navy);color:#fff;padding:14px 26px;border-radius:40px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 12px 30px rgba(0,0,0,.3);white-space:nowrap}
+#toast.on{opacity:1;transform:translate(50%,0)}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}header h1{font-size:23px}.tile{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="logo">🔑</div><div><h1>יוסי <span>המנעולן</span></h1><p>נעול על אמינות ומקצועיות · 054-763-0405</p></div><a class="call" href="tel:0547630405" aria-label="חיוג">📞</a></div></header>
+<div id="shabbat">🕯️ שבת שלום - העסק סגור</div>
+<main>
+
+<section id="home" class="on">
+  <p class="greet" id="greet">שלום יוסי 👋</p>
+  <p class="date" id="todayLine"></p>
+  <button class="hero" onclick="show('job')"><i>🔑</i><span><b>קריאה חדשה</b><small>לקוח, עבודה ומחיר - בדקה</small></span><span class="plus">+</span></button>
+  <div class="stats">
+    <div class="stat s1"><b id="stToday">0</b><small>קריאות היום</small></div>
+    <div class="stat s2"><b id="stOpen">0</b><small>פתוחות</small></div>
+    <div class="stat s3"><b id="stDebt">0</b><small>חובות ₪</small></div>
+    <div class="stat s4"><b id="stWarr">0</b><small>אחריות בתוקף</small></div>
+  </div>
+  <div class="grid">
+    <button class="tile t-cust" onclick="show('customers')"><i>👥</i>לקוחות<small>מאגר והיסטוריה</small></button>
+    <button class="tile t-warr" onclick="show('warranty')"><i>🛡️</i>אחריות<small>שליחה ללקוח</small></button>
+    <button class="tile t-cat" onclick="show('catalog')"><i>📦</i>קטלוג<small>מוצרים לשליחה</small></button>
+    <button class="tile t-rec" onclick="show('receipts')"><i>🧾</i>קבלות<small>צילום וחיפוש</small></button>
+    <button class="tile t-debt" onclick="show('debts')"><i>💰</i>חובות<small>מי עוד לא שילם</small></button>
+    <button class="tile t-back" onclick="show('backup')"><i>💾</i>גיבוי<small>שמירה ושחזור</small></button>
+  </div>
+  <div id="homeOpen"></div>
+</section>
+
+<section id="job">
+  <h2>🔑 קריאה חדשה</h2>
+  <label>שם הלקוח</label><input id="jName" list="custList" placeholder="שם"><datalist id="custList"></datalist>
+  <label>טלפון</label><input id="jPhone" type="tel" inputmode="tel" placeholder="05x-xxxxxxx">
+  <label>כתובת</label><input id="jAddr" placeholder="עיר, רחוב, מספר">
+  <label>מה העבודה</label><input id="jWork" placeholder="למשל: החלפת צילינדר">
+  <label>מחיר ₪</label><input id="jPrice" type="number" inputmode="decimal" placeholder="0">
+  <label>תשלום</label>
+  <select id="jPay"><option>מזומן</option><option>ביט</option><option>העברה</option><option>פייבוקס</option><option>אשראי חודשי</option><option>טרם שולם</option></select>
+  <label>הערה</label><textarea id="jNote" rows="2"></textarea>
+  <button class="btn gold" onclick="addJob()">שמור קריאה ✓</button>
+  <label>חיפוש קריאה</label><input id="jSearch" placeholder="🔍 לפי לקוח או עבודה" oninput="renderAll()">
+  <div id="jobList"></div>
+</section>
+
+<section id="customers">
+  <h2>👥 לקוחות</h2>
+  <input id="cSearch" placeholder="🔍 חיפוש לקוח" oninput="renderCustomers()">
+  <label>לקוח חדש - שם</label><input id="cName">
+  <label>טלפון</label><input id="cPhone" type="tel">
+  <label>כתובת</label><input id="cAddr">
+  <label>סוג</label><select id="cType"><option>פרטי</option><option>עסקי</option><option>מוסד</option></select>
+  <button class="btn" onclick="addCustomer()">הוסף לקוח</button>
+  <div id="custListDiv"></div>
+</section>
+
+<section id="warranty">
+  <h2>🛡️ אחריות</h2>
+  <p class="note">אחריות נוצרת לבד כשמסמנים קריאה כבוצעה. בתוקף שנה.</p>
+  <input id="wSearch" placeholder="🔍 חיפוש לפי לקוח או טלפון" oninput="renderWarranty()">
+  <div id="warrList"></div>
+</section>
+
+<section id="catalog">
+  <h2>📦 קטלוג מוצרים</h2>
+  <label>שם המוצר</label><input id="pName" placeholder="למשל: צילינדר">
+  <label>מחיר ₪</label><input id="pPrice" type="number" inputmode="decimal" placeholder="אפשר להשאיר ריק">
+  <label>תיאור קצר</label><input id="pDesc">
+  <button class="btn" onclick="addProduct()">הוסף לקטלוג</button>
+  <div id="catList"></div>
+</section>
+
+<section id="receipts">
+  <h2>🧾 קבלות והוצאות</h2>
+  <p class="note">צלם קבלה ושמור. בסוף שנה מחפשים לפי שנה ומייצאים לרואה החשבון.</p>
+  <label>ספק / עבור מה</label><input id="rName">
+  <label>סכום ₪</label><input id="rAmount" type="number" inputmode="decimal">
+  <label>תאריך</label><input id="rDate" type="date">
+  <label>צילום קבלה</label><input id="rPhoto" type="file" accept="image/*" capture="environment">
+  <button class="btn gold" onclick="addReceipt()">שמור קבלה ✓</button>
+  <label>חיפוש לפי שנה או ספק</label><input id="rSearch" placeholder="למשל: 2026" oninput="renderReceipts()">
+  <button class="btn ghost" onclick="exportReceipts()">⬇️ ייצוא לרואה החשבון (CSV)</button>
+  <div id="receiptList"></div>
+</section>
+
+<section id="debts">
+  <h2>💰 חובות</h2>
+  <div id="debtList"></div>
+</section>
+
+<section id="backup">
+  <h2>💾 גיבוי ושחזור</h2>
+  <p class="note">הנתונים נשמרים בטלפון הזה בלבד, בתוך הדפדפן. חשוב להוריד גיבוי מדי פעם ולשמור אותו, למשל בוואטסאפ לעצמך.</p><p class="note">טיפ: שמור את הדף במסך הבית של הטלפון, והוא ייפתח כמו אפליקציה.</p>
+  <button class="btn gold" onclick="exportBackup()">⬇️ הורד גיבוי</button>
+  <label>שחזור מגיבוי</label><input id="importFile" type="file" accept=".json" onchange="importBackup(event)">
+</section>
+
+</main>
+<div id="toast"></div>
+<nav>
+  <button data-s="home" class="on" onclick="show('home')"><i>🏠</i>בית</button>
+  <button data-s="job" onclick="show('job')"><i>🔑</i>קריאות</button>
+  <button data-s="customers" onclick="show('customers')"><i>👥</i>לקוחות</button>
+  <button data-s="warranty" onclick="show('warranty')"><i>🛡️</i>אחריות</button>
+  <button data-s="catalog" onclick="show('catalog')"><i>📦</i>קטלוג</button>
+  <button data-s="receipts" onclick="show('receipts')"><i>🧾</i>קבלות</button>
+</nav>
+<script>
+const KEY='yossi-locksmith-v1';
+let db;try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){db=null}
+if(!db||!Array.isArray(db.jobs))db={jobs:[],customers:[],products:[
+ {id:1,name:'צילינדר',price:'',desc:''},{id:2,name:'מנעול חכם',price:'',desc:''},
+ {id:3,name:'ידית לדלת',price:'',desc:''},{id:4,name:'שכפול מפתח',price:'',desc:''}],receipts:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('אין מקום פנוי בטלפון. הורד גיבוי ומחק קבלות ישנות.')}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let toastTimer;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2400);}
+const fmt=d=>d?d.split('-').reverse().join('.'):'';
+const wa=(phone,text)=>'https://wa.me/'+String(phone).replace(/\D/g,'').replace(/^0/,'972')+'?text='+encodeURIComponent(text);
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+ window.scrollTo(0,0);renderAll();}
+function upsertCustomer(name,phone,addr,type){
+ let c=db.customers.find(x=>(phone&&x.phone===phone)||x.name===name);
+ if(!c){c={id:Date.now(),name,phone:phone||'',addr:addr||'',type:type||'פרטי'};db.customers.push(c);}
+ else{if(phone)c.phone=phone;if(addr)c.addr=addr;if(type)c.type=type;}
+ return c;}
+function addJob(){
+ const name=$('jName').value.trim();if(!name)return toast('חסר שם לקוח');
+ const phone=$('jPhone').value.trim(),addr=$('jAddr').value.trim();
+ upsertCustomer(name,phone,addr);
+ db.jobs.unshift({id:Date.now(),name,phone,addr,work:$('jWork').value.trim(),
+  price:+$('jPrice').value||0,pay:$('jPay').value,note:$('jNote').value.trim(),
+  date:today(),done:false,warrantyUntil:''});
+ ['jName','jPhone','jAddr','jWork','jPrice','jNote'].forEach(i=>$(i).value='');
+ save();renderAll();toast('הקריאה נשמרה ✓');}
+function finishJob(id){const j=db.jobs.find(x=>x.id===id);if(!j)return;
+ j.done=true;const d=new Date();d.setFullYear(d.getFullYear()+1);
+ j.warrantyUntil=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');save();renderAll();toast('בוצע ✓ אחריות לשנה');
+ if(j.phone&&confirm('בוצע ✓ לשלוח ללקוח אישור אחריות בוואטסאפ?'))location.href=wa(j.phone,warrantyText(j));}
+function warrantyText(j){return 'שלום '+j.name+',\n\nתודה שבחרת ביוסי המנעולן 🔑\n\nאישור אחריות\nהעבודה: '+(j.work||'עבודת מנעולנות')+'\nתאריך ביצוע: '+fmt(j.date)+'\nאחריות בתוקף עד: '+fmt(j.warrantyUntil)+'\n\nלשירות: 054-763-0405\nיוסי המנעולן - נעול על אמינות ומקצועיות';}
+function markPaid(id){const j=db.jobs.find(x=>x.id===id);if(j){j.pay='מזומן';save();renderAll();toast('סומן כשולם ✓');}}
+function delJob(id){if(confirm('למחוק את הקריאה?')){db.jobs=db.jobs.filter(x=>x.id!==id);save();renderAll();}}
+function jobHtml(j){const debt=j.pay==='טרם שולם'||j.pay==='אשראי חודשי';
+ return '<div class="item"><b>'+esc(j.name)+'</b> <span class="tag '+(debt?'debt':'paid')+'">'+esc(j.pay)+'</span>'+
+ (j.done?' <span class="tag paid">בוצע ✓</span>':' <span class="tag">פתוח</span>')+
+ '<div class="sub">'+esc(j.work||'')+(j.price?' · '+j.price+' ₪':'')+'<br>'+fmt(j.date)+(j.addr?' · '+esc(j.addr):'')+(j.note?'<br>'+esc(j.note):'')+'</div>'+
+ '<div class="row">'+(j.phone?'<a href="tel:'+esc(j.phone)+'">📞 חיוג</a><a class="wa" href="'+wa(j.phone,'שלום '+j.name+', כאן יוסי המנעולן')+'">וואטסאפ</a>':'')+
+ (j.addr?'<a target="_blank" href="https://waze.com/ul?q='+encodeURIComponent(j.addr)+'&navigate=yes">🧭 Waze</a>':'')+'</div>'+
+ '<div class="row">'+(!j.done?'<button onclick="finishJob('+j.id+')">✓ בוצע + אחריות</button>':'')+
+ (debt?'<button onclick="markPaid('+j.id+')">💰 שולם</button>':'')+
+ '<button onclick="delJob('+j.id+')">מחק</button></div></div>';}
+function addCustomer(){const n=$('cName').value.trim();if(!n)return toast('חסר שם');
+ upsertCustomer(n,$('cPhone').value.trim(),$('cAddr').value.trim(),$('cType').value);
+ ['cName','cPhone','cAddr'].forEach(i=>$(i).value='');save();renderAll();}
+function addProduct(){const n=$('pName').value.trim();if(!n)return toast('חסר שם מוצר');
+ db.products.unshift({id:Date.now(),name:n,price:$('pPrice').value,desc:$('pDesc').value.trim()});
+ ['pName','pPrice','pDesc'].forEach(i=>$(i).value='');save();renderAll();}
+function delProduct(id){db.products=db.products.filter(x=>x.id!==id);save();renderAll();}
+function addReceipt(){const n=$('rName').value.trim();if(!n)return toast('חסר ספק / עבור מה');
+ const rec={id:Date.now(),name:n,amount:+$('rAmount').value||0,date:$('rDate').value||today(),photo:''};
+ const f=$('rPhoto').files[0];
+ const done=()=>{db.receipts.unshift(rec);['rName','rAmount','rPhoto'].forEach(i=>$(i).value='');save();renderAll();toast('הקבלה נשמרה ✓');};
+ if(!f)return done();
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const scale=Math.min(1,1000/img.width);c.width=img.width*scale;c.height=img.height*scale;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  rec.photo=c.toDataURL('image/jpeg',.7);done();};
+ img.onerror=()=>done();img.src=URL.createObjectURL(f);}
+function delReceipt(id){if(confirm('למחוק את הקבלה?')){db.receipts=db.receipts.filter(x=>x.id!==id);save();renderAll();}}
+function download(name,content,type){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();}
+function exportReceipts(){const rows=[['תאריך','ספק','סכום']].concat(db.receipts.map(r=>[r.date,r.name,r.amount]));
+ download('קבלות-יוסי-המנעולן.csv','\ufeff'+rows.map(r=>r.join(',')).join('\n'),'text/csv');}
+function exportBackup(){download('גיבוי-יוסי-המנעולן.json',JSON.stringify(db),'application/json');}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.jobs))throw 0;db=d;save();renderAll();toast('הגיבוי שוחזר ✓');}catch(_){toast('הקובץ לא תקין');}};
+ r.readAsText(f);}
+function renderAll(){
+ $('stToday').textContent=db.jobs.filter(j=>j.date===today()).length;
+ $('stOpen').textContent=db.jobs.filter(j=>!j.done).length;
+ $('stDebt').textContent=db.jobs.filter(j=>j.pay==='טרם שולם'||j.pay==='אשראי חודשי').reduce((s,j)=>s+j.price,0);
+ $('stWarr').textContent=db.jobs.filter(j=>j.warrantyUntil>=today()).length;
+ $('custList').innerHTML=db.customers.map(c=>'<option value="'+esc(c.name)+'">').join('');
+ const open=db.jobs.filter(j=>!j.done),done=db.jobs.filter(j=>j.done);
+ $('homeOpen').innerHTML=open.length
+  ?'<div class="sec-title">קריאות פתוחות <span class="count">'+open.length+'</span></div>'+open.slice(0,5).map(jobHtml).join('')+
+   (open.length>5?'<button class="btn ghost" onclick="show(\'job\')">כל הקריאות הפתוחות</button>':'')
+  :'<div class="sec-title">קריאות פתוחות</div><div class="empty">🎉<br>אין קריאות פתוחות. הכול מטופל.</div>';
+ const q=($('jSearch').value||'').trim();
+ const match=j=>!q||j.name.includes(q)||(j.work||'').includes(q)||j.phone.includes(q);
+ const o=open.filter(match),d=done.filter(match);
+ $('jobList').innerHTML=
+  (o.length?'<div class="sec-title">פתוחות <span class="count">'+o.length+'</span></div>'+o.map(jobHtml).join(''):'')+
+  (d.length?'<div class="sec-title">בוצעו <span class="count">'+d.length+'</span></div>'+d.map(jobHtml).join(''):'')||
+  '<div class="empty" style="margin-top:16px">🔑<br>אין קריאות עדיין. מלא למעלה ושמור.</div>';
+ renderCustomers();renderWarranty();renderCatalog();renderReceipts();renderDebts();}
+function renderCustomers(){const q=($('cSearch').value||'').trim();
+ const list=db.customers.filter(c=>!q||c.name.includes(q)||c.phone.includes(q));
+ $('custListDiv').innerHTML=list.length?list.map(c=>{
+  const jobs=db.jobs.filter(j=>j.name===c.name);
+  return '<div class="item"><b>'+esc(c.name)+'</b> <span class="tag">'+esc(c.type)+'</span>'+
+  '<div class="sub">'+esc(c.phone)+(c.addr?' · '+esc(c.addr):'')+'<br>'+jobs.length+' עבודות'+
+  (jobs[0]?'<br>אחרונה: '+esc(jobs[0].work||'')+' · '+fmt(jobs[0].date):'')+'</div>'+
+  '<div class="row">'+(c.phone?'<a href="tel:'+esc(c.phone)+'">📞 חיוג</a><a class="wa" href="'+wa(c.phone,'שלום '+c.name+', כאן יוסי המנעולן')+'">וואטסאפ</a>':'')+
+  (c.addr?'<a target="_blank" href="https://waze.com/ul?q='+encodeURIComponent(c.addr)+'&navigate=yes">🧭 Waze</a>':'')+'</div></div>';}).join('')
+  :'<div class="empty">אין לקוחות עדיין</div>';}
+function renderWarranty(){const q=($('wSearch').value||'').trim();
+ const list=db.jobs.filter(j=>j.warrantyUntil&&(!q||j.name.includes(q)||j.phone.includes(q)));
+ $('warrList').innerHTML=list.length?list.map(j=>'<div class="item"><b>'+esc(j.name)+'</b> '+
+  '<span class="tag '+(j.warrantyUntil>=today()?'paid':'debt')+'">'+(j.warrantyUntil>=today()?'בתוקף עד '+fmt(j.warrantyUntil):'פגה '+fmt(j.warrantyUntil))+'</span>'+
+  '<div class="sub">'+esc(j.work||'')+' · בוצע '+fmt(j.date)+'</div>'+
+  (j.phone?'<div class="row"><a class="wa" href="'+wa(j.phone,warrantyText(j))+'">🛡️ שלח אחריות בוואטסאפ</a></div>':'')+'</div>').join('')
+  :'<div class="empty">אין אחריות עדיין. סמן קריאה כבוצעה והיא תופיע כאן.</div>';}
+function renderCatalog(){$('catList').innerHTML=db.products.length?db.products.map(p=>
+ '<div class="item"><b>'+esc(p.name)+'</b>'+(p.price?' <span class="tag">'+esc(p.price)+' ₪</span>':'')+
+ (p.desc?'<div class="sub">'+esc(p.desc)+'</div>':'')+
+ '<div class="row"><a class="wa" href="https://wa.me/?text='+encodeURIComponent(p.name+(p.price?' - '+p.price+' ₪':'')+(p.desc?'\n'+p.desc:'')+'\n\nיוסי המנעולן · 054-763-0405')+'">שלח בוואטסאפ</a>'+
+ '<button onclick="delProduct('+p.id+')">מחק</button></div></div>').join('')
+ :'<div class="empty">הקטלוג ריק</div>';}
+function renderReceipts(){const q=($('rSearch').value||'').trim();
+ const list=db.receipts.filter(r=>!q||r.name.includes(q)||r.date.startsWith(q));
+ const total=list.reduce((s,r)=>s+r.amount,0);
+ $('receiptList').innerHTML=(list.length?'<p class="note">סך הכול: <b>'+total+' ₪</b> · '+list.length+' קבלות</p>':'')+
+ (list.length?list.map(r=>'<div class="item"><b>'+esc(r.name)+'</b> <span class="tag">'+r.amount+' ₪</span>'+
+  '<div class="sub">'+fmt(r.date)+'</div>'+(r.photo?'<img class="receipt" src="'+r.photo+'">':'')+
+  '<div class="row"><button onclick="delReceipt('+r.id+')">מחק</button></div></div>').join('')
+  :'<div class="empty">אין קבלות עדיין</div>');}
+function renderDebts(){const list=db.jobs.filter(j=>j.pay==='טרם שולם'||j.pay==='אשראי חודשי');
+ $('debtList').innerHTML=list.length?'<p class="note">סך הכול: <b>'+list.reduce((s,j)=>s+j.price,0)+' ₪</b></p>'+list.map(jobHtml).join('')
+ :'<div class="empty">אין חובות 🎉</div>';}
+$('rDate').value=today();
+(function(){const now=new Date(),h=now.getHours();
+ $('greet').textContent=h<12?'בוקר טוב יוסי ☀️':h<18?'צהריים טובים יוסי 👋':'ערב טוב יוסי 🌙';
+ $('todayLine').textContent=now.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});})();
+if(new Date().getDay()===6)$('shabbat').style.display='block';
+renderAll();
+</script>
+</body>
+</html>

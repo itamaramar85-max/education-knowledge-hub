@@ -492,7 +492,8 @@ const LOGO_ICON='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMC
 document.querySelectorAll('.logo-img').forEach(i=>i.src=LOGO);
 document.querySelectorAll('.logo-icon').forEach(i=>i.src=LOGO_ICON);
 document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(l=>l.href=LOGO);
-const customerLink=()=>location.origin+location.pathname+'?open=1';
+const APP_LINK='https://v.gd/yossi_locksmith';
+const customerLink=()=>APP_LINK+'#open=1';
 function copyShare(){const el=$('shareLink');el.select();
  const done=()=>toast('הקישור הועתק ✓');
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.value).then(done,()=>{document.execCommand('copy');done();});
@@ -508,7 +509,7 @@ function sendCustomer(){
  if(phone.replace(/\D/g,'').length<9)return toast('חסר טלפון תקין');
  const data={id:Date.now(),name,phone,addr:$('oAddr').value.trim(),work:$('oWork').value,
   urgent:$('oUrgent').value,note:$('oNote').value.trim()};
- const importLink=location.origin+location.pathname+'?import='+encData(data);
+ const importLink=APP_LINK+'#import='+encData(data);
  const text='שלום יוסי 🔑\nפתחתי קריאת שירות מהקישור:\n\nשם: '+name+'\nטלפון: '+phone+
   (data.addr?'\nכתובת: '+data.addr:'')+'\nמה צריך: '+data.work+'\nדחיפות: '+data.urgent+
   (data.note?'\nפרטים: '+data.note:'')+
@@ -516,8 +517,9 @@ function sendCustomer(){
  location.href=wa('0547630405',text);}
 function handleImport(){
  const q=new URLSearchParams(location.search);
- if(q.has('open')){document.body.classList.add('customer');show('customer');return;}
- const imp=q.get('import');if(!imp)return;
+ const h=new URLSearchParams(location.hash.replace(/^#/,''));
+ if(q.has('open')||h.has('open')){document.body.classList.add('customer');show('customer');return;}
+ const imp=q.get('import')||h.get('import');if(!imp)return;
  try{const d=decData(imp);
   if(db.jobs.some(j=>j.importId===d.id)){toast('הקריאה כבר נמצאת בכלי');}
   else{upsertCustomer(d.name,d.phone,d.addr);

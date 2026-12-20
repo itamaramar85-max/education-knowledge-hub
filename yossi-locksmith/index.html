@@ -104,7 +104,7 @@ img.receipt{width:100%;border-radius:14px;margin-top:12px}
   <label>שם הלקוח</label><input id="jName" list="custList" placeholder="שם"><datalist id="custList"></datalist>
   <label>טלפון</label><input id="jPhone" type="tel" inputmode="tel" placeholder="05x-xxxxxxx">
   <label>כתובת</label><input id="jAddr" placeholder="עיר, רחוב, מספר">
-  <label>מה העבודה</label><input id="jWork" list="workList" placeholder="למשל: החלפת צילינדר"><datalist id="workList"><option value="פריצה"><option value="החלפת צילינדר"><option value="מנעול חכם"><option value="תיקון / החלפת מנעול"><option value="ידית לדלת"><option value="צילום נזק"><option value="מאסטר"></datalist>
+  <label>מה העבודה</label><input id="jWork" list="workList" placeholder="למשל: החלפת צילינדר"><datalist id="workList"><option value="פריצה"><option value="החלפת צילינדר"><option value="מנעול חכם"><option value="תיקון / החלפת מנעול"><option value="ידית לדלת"><option value="צילום נזק"><option value="בניית מאסטר"><option value="מחסום חנייה"></datalist>
   <label>מחיר ₪</label><input id="jPrice" type="number" inputmode="decimal" placeholder="0">
   <label>תשלום</label>
   <select id="jPay"><option>מזומן</option><option>ביט</option><option>העברה</option><option>פייבוקס</option><option>אשראי חודשי</option><option>טרם שולם</option></select>
@@ -202,7 +202,7 @@ img.receipt{width:100%;border-radius:14px;margin-top:12px}
   <label>טלפון *</label><input id="oPhone" type="tel" inputmode="tel" placeholder="05x-xxxxxxx" autocomplete="tel">
   <label>עיר וכתובת</label><input id="oAddr" placeholder="עיר, רחוב, מספר בית" autocomplete="street-address">
   <label>מה צריך?</label>
-  <select id="oWork"><option>ננעלתי בחוץ - פריצה</option><option>החלפת צילינדר</option><option>מנעול חכם</option><option>תיקון / החלפת מנעול</option><option>ידית לדלת</option><option>צילום נזק</option><option>מאסטר</option><option>אחר</option></select>
+  <select id="oWork"><option>ננעלתי בחוץ - פריצה</option><option>החלפת צילינדר</option><option>מנעול חכם</option><option>תיקון / החלפת מנעול</option><option>ידית לדלת</option><option>צילום נזק</option><option>בניית מאסטר</option><option>מחסום חנייה</option><option>אחר</option></select>
   <label>כמה דחוף?</label>
   <select id="oUrgent"><option>רגיל</option><option>דחוף - אני בחוץ עכשיו</option><option>אפשר לתאם מראש</option></select>
   <label>פרטים נוספים</label><textarea id="oNote" rows="3" placeholder="למשל: דלת פלדלת, קומה 3, יש מפתח בפנים"></textarea>
@@ -226,9 +226,9 @@ const KEY='yossi-locksmith-v1';
 let db;try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){db=null}
 if(!db||!Array.isArray(db.jobs))db={jobs:[],customers:[],products:[
  {id:1,name:'צילינדר',price:'',desc:''},{id:2,name:'מנעול חכם',price:'',desc:''},
- {id:3,name:'ידית לדלת',price:'',desc:''},{id:5,name:'צילום נזק',price:'',desc:''},{id:6,name:'מאסטר',price:'',desc:''}],receipts:[],inventory:[]};
+ {id:3,name:'ידית לדלת',price:'',desc:''},{id:5,name:'צילום נזק',price:'',desc:''},{id:6,name:'בניית מאסטר',price:'',desc:''},{id:7,name:'מחסום חנייה',price:'',desc:''}],receipts:[],inventory:[]};
 if(!Array.isArray(db.inventory))db.inventory=[];if(!Array.isArray(db.receipts))db.receipts=[];
-if(!Array.isArray(db.products))db.products=[];db.products=db.products.filter(x=>x.name!=='שכפול מפתח');['צילום נזק','מאסטר'].forEach((n,i)=>{if(!db.products.some(x=>x.name===n))db.products.push({id:Date.now()+i,name:n,price:'',desc:''})});
+if(!Array.isArray(db.products))db.products=[];db.products=db.products.filter(x=>x.name!=='שכפול מפתח'&&x.name!=='שכפול');db.products.forEach(x=>{if(x.name==='מאסטר')x.name='בניית מאסטר'});db.products=db.products.filter((x,i,a)=>a.findIndex(y=>y.name===x.name)===i);['צילום נזק','בניית מאסטר','מחסום חנייה'].forEach((n,i)=>{if(!db.products.some(x=>x.name===n))db.products.push({id:Date.now()+i,name:n,price:'',desc:''})});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('אין מקום פנוי בטלפון. הורד גיבוי ומחק קבלות ישנות.')}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
